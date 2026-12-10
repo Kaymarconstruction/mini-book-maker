@@ -8,3 +8,8 @@ const rej = ['file:///etc/passwd','ftp://a.com/x.pdf','http://localhost/x','http
 rej.forEach(u => assert.throws(() => checkUrl(new URL(u)), u));
 ['https://archive.org/x.pdf','http://example.com/a.pdf','https://drive.usercontent.google.com/download?id=1&confirm=t'].forEach(u => checkUrl(new URL(u)));
 console.log('server unit tests passed');
+const {parseDriveConfirm} = require('./server.js');
+const html = '<html><form id="download-form" action="https://drive.usercontent.google.com/download" method="get"><input type="hidden" name="id" value="FILEID"><input type="hidden" name="export" value="download"><input type="hidden" name="confirm" value="t"><input type="hidden" name="uuid" value="abc-123"></form></html>';
+const nu = parseDriveConfirm(html, new URL('https://drive.google.com/uc?id=FILEID'));
+assert.equal(nu.href, 'https://drive.usercontent.google.com/download?id=FILEID&export=download&confirm=t&uuid=abc-123');
+console.log('drive confirm-page parser passed');

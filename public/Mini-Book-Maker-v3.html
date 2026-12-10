@@ -554,7 +554,11 @@ function autoTone(list) {
   const med = [0, 1, 2].map(k => { const a = l.map(c => c[k]).sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; });
   const mx = Math.max(...med, 1);
   const k = clamp(242 / mx, 1, 1.7);
-  return med.map(v => Math.round(clamp(v * k, 0, 252)));
+  const lifted = med.map(v => v * k);
+  const lum = 0.299 * lifted[0] + 0.587 * lifted[1] + 0.114 * lifted[2];
+  const out = lifted.map(v => clamp(lum + (v - lum) * 0.8, 0, 252)); // 20% less saturated than the raw scan paper
+  const hi = Math.max(...out), floor = hi * 0.8;                     // never more strongly tinted than a warm cream
+  return out.map(v => Math.round(Math.max(v, floor)));
 }
 
 /* ---- main: process one page canvas ---- */
@@ -1986,7 +1990,8 @@ async function buildPdf() {
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const fontB = await doc.embedFont(StandardFonts.HelveticaBold);
   const black = rgb(0, 0, 0), blue = rgb(0.12, 0.44, 0.82), red = rgb(0.82, 0.16, 0.16), grey = rgb(0.45, 0.45, 0.45);
-  const paper = rgb(0.95, 0.91, 0.82);
+  let paper = rgb(0.95, 0.91, 0.82);
+  if (cleanActive('inner')) { const tn = await resolveTone(); paper = rgb(tn[0] / 255, tn[1] / 255, tn[2] / 255); } // end panels match the cleaned page tone
 
   let [SW, SH] = SHEETS[$('sheet').value];
   // landscape if mini page is wider than tall
