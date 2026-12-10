@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: mini-book-maker
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /health

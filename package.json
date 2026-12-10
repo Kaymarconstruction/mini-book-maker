@@ -1,0 +1,9 @@
+{
+  "name": "mini-book-maker",
+  "version": "3.0.0",
+  "description": "Mini Book Maker: single-page app plus a locked-down PDF fetch proxy",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

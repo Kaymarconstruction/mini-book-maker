@@ -1,0 +1,10 @@
+const assert = require('assert');
+const {isPrivateIp, checkUrl} = require('./server.js');
+const bad = ['127.0.0.1','10.1.2.3','192.168.1.1','172.16.0.1','172.31.255.255','169.254.169.254','100.64.0.1','0.0.0.0','224.0.0.1','::1','::','fe80::1','fc00::1','fd12::1','::ffff:127.0.0.1','::ffff:10.0.0.1','64:ff9b::7f00:1','2002:7f00:1::1','ff02::1'];
+const good = ['8.8.8.8','1.1.1.1','172.15.0.1','172.32.0.1','93.184.216.34','2606:4700:4700::1111','::ffff:8.8.8.8'];
+bad.forEach(i => assert(isPrivateIp(i), 'should block ' + i));
+good.forEach(i => assert(!isPrivateIp(i), 'should allow ' + i));
+const rej = ['file:///etc/passwd','ftp://a.com/x.pdf','http://localhost/x','http://127.0.0.1/x','http://2130706433/x','http://0x7f.1/x','http://[::1]/x','https://a.com:8443/x','http://user:pw@a.com/x','http://metadata.google.internal/x','http://foo.local/x','http://169.254.169.254/latest/meta-data'];
+rej.forEach(u => assert.throws(() => checkUrl(new URL(u)), u));
+['https://archive.org/x.pdf','http://example.com/a.pdf','https://drive.usercontent.google.com/download?id=1&confirm=t'].forEach(u => checkUrl(new URL(u)));
+console.log('server unit tests passed');
