@@ -93,6 +93,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 .seg{display:inline-flex;border:1px solid var(--accent);border-radius:8px;overflow:hidden}
 .seg button{border-radius:0;background:#fff;color:var(--accent);padding:6px 12px;font-size:14px}
 .seg button.on{background:var(--accent);color:#fff}
+
+details.find{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fffdf8}
+details.find table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+details.find th,details.find td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:top;text-align:left}
+details.find th{color:var(--muted);font-weight:600;border-top:0}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.tag.g{background:#e3f4e8;color:#1e6b3a}.tag.a{background:#fff1d6;color:#8a5600}.tag.r{background:#fde5e3;color:#a3251b}
+details.find tr.avoid td{background:#fff7f6}
+details.find a{color:var(--accent)}
+.findnote{font-size:13px;background:#f6f1e6;border-radius:8px;padding:8px 10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -119,6 +129,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <div class="progress" id="urlProg" style="display:none"><i></i></div>
     <div class="msg" id="urlMsg" aria-live="polite"></div>
   </div>
+  <details class="find" id="findBooks">
+    <summary>Find books to use (free scanned-book archives, with commercial-use notes)</summary>
+    <div class="findnote"><b>Selling mini books?</b> A book can be public domain while the scan or the site still has conditions. Always read the rights statement on the item itself. If a source is marked red below, don’t use its scans for anything you sell.</div>
+    <div style="overflow-x:auto"><table>
+      <tr><th>Archive</th><th>Rights (what to know)</th><th>How to get the PDF link to paste above</th><th>Links</th></tr>
+<tr class=""><td><b>Library of Congress</b><br><span class="tag g">Commercial use OK</span></td><td>Items marked “public domain” or “no known copyright restrictions” are free to use and reuse.</td><td>Open a book → Download → PDF, then copy the link (or paste the page link if it ends in .pdf).</td><td><a href="https://www.loc.gov/free-to-use/" target="_blank" rel="noopener">Free to Use sets</a> · <a href="https://www.loc.gov/books/" target="_blank" rel="noopener">Books</a> · <a href="https://www.loc.gov/legal/" target="_blank" rel="noopener">Rights</a></td></tr>
+<tr class=""><td><b>Wellcome Collection</b><br><span class="tag g">Commercial use OK</span></td><td>Most books carry the Public Domain Mark or CC-BY (commercial OK, credit for CC-BY). Some are CC-BY-NC (not commercial): check the licence on each work.</td><td>Open a work → Download → “Whole item” PDF → copy the link.</td><td><a href="https://wellcomecollection.org/search/works?workType=a&availabilities=online" target="_blank" rel="noopener">Online books</a> · <a href="https://wellcomecollection.org/collections/accessing-our-collections" target="_blank" rel="noopener">Rights</a></td></tr>
+<tr class=""><td><b>Biodiversity Heritage Library</b><br><span class="tag g">Commercial use OK (check)</span></td><td>BHL holds no copyright; public-domain volumes are free to reuse. A few items are CC BY-NC-SA (not commercial). Check each volume.</td><td>Open a book → Download Book → PDF → copy the link.</td><td><a href="https://www.biodiversitylibrary.org/" target="_blank" rel="noopener">Browse</a> · <a href="https://about.biodiversitylibrary.org/help/copyright-and-reuse/" target="_blank" rel="noopener">Rights</a></td></tr>
+<tr class=""><td><b>Europeana (Europe)</b><br><span class="tag g">Commercial use OK</span></td><td>Filtered to “open” reuse: Public Domain, CC0, CC BY, CC BY-SA, all allowing commercial use. Credit CC BY items.</td><td>Open an item → “View at provider”; the library there usually has a PDF download to copy.</td><td><a href="https://www.europeana.eu/en/search?page=1&view=grid&query=&qf=TYPE%3A%22TEXT%22&reusability=open" target="_blank" rel="noopener">Text, open reuse</a> · <a href="https://pro.europeana.eu/page/available-rights-statements" target="_blank" rel="noopener">Rights</a></td></tr>
+<tr class=""><td><b>Smithsonian Libraries</b><br><span class="tag g">Commercial use OK</span></td><td>Digital Library books are generally free of copyright and other restrictions (diligent search done); see their note.</td><td>Open a book → Download → PDF → copy the link.</td><td><a href="https://library.si.edu/digital-library/books" target="_blank" rel="noopener">Books</a> · <a href="https://library.si.edu/copyright" target="_blank" rel="noopener">Rights</a></td></tr>
+<tr class=""><td><b>NYPL Digital Collections</b><br><span class="tag g">Commercial use OK</span></td><td>Filtered to public domain: NYPL says no permission needed and no known restrictions (privacy or publicity rights can still apply).</td><td>Open an item → download the PDF or images → copy the link.</td><td><a href="https://digitalcollections.nypl.org/search/index?filters%5Brights%5D=pd&keywords=&utf8=%E2%9C%93" target="_blank" rel="noopener">Public domain</a> · <a href="https://www.nypl.org/digital-research/projects/nypl-digital-collections" target="_blank" rel="noopener">About rights</a></td></tr>
+<tr class=""><td><b>Wikimedia Commons</b><br><span class="tag g">Commercial use OK</span></td><td>Only accepts files free for any use including commercial. Book scans as PDF or DjVu; check the licence box on each file.</td><td>Open the file page → “Original file” link ends in .pdf → copy it.</td><td><a href="https://commons.wikimedia.org/w/index.php?search=filetype%3Apdf+book&ns6=1" target="_blank" rel="noopener">PDF books</a> · <a href="https://commons.wikimedia.org/wiki/Commons:Licensing" target="_blank" rel="noopener">Rights</a></td></tr>
+<tr class=""><td><b>Internet Archive</b><br><span class="tag a">Check each item</span></td><td>Huge, mostly public-domain scans. It claims no copyright, but its public-domain flag is not always reliable, and scans that carry a Google watermark have Google’s non-commercial request.</td><td>Open a book and paste its page address (…/details/name) here. The tool finds the PDF for you.</td><td><a href="https://archive.org/search?query=mediatype%3Atexts+AND+possible-copyright-status%3ANOT_IN_COPYRIGHT" target="_blank" rel="noopener">Not in copyright</a> · <a href="https://archive.org/about/terms.php" target="_blank" rel="noopener">Terms</a></td></tr>
+<tr class=""><td><b>National Library of Scotland</b><br><span class="tag a">Check each item</span></td><td>Digitised items are usually CC BY 4.0 (commercial OK with credit), but it is stated item by item.</td><td>Open a book in the viewer → download PDF if offered → copy the link.</td><td><a href="https://digital.nls.uk/gallery/" target="_blank" rel="noopener">Digital gallery</a> · <a href="https://www.nls.uk/tools-for-research/copyright/" target="_blank" rel="noopener">Copyright guide</a></td></tr>
+<tr class=""><td><b>DPLA (USA)</b><br><span class="tag a">Check each item</span></td><td>Rights are set by each contributing library. Use its Copyright Status filter and pick the option that allows commercial use.</td><td>Follow the result to the library’s own page and copy its PDF link.</td><td><a href="https://dp.la/search?q=&type%5B0%5D=text" target="_blank" rel="noopener">Text search</a> · <a href="https://dp.la/about/rights-categories" target="_blank" rel="noopener">Filter guide</a></td></tr>
+<tr class=""><td><b>Trove (Australia)</b><br><span class="tag a">Check each item</span></td><td>Copyright varies by item and by partner library. Trove says to check the status before re-use.</td><td>Open a digitised book → download → copy the PDF link.</td><td><a href="https://trove.nla.gov.au/search/category/books?l-availability=y" target="_blank" rel="noopener">Online books</a> · <a href="https://trove.nla.gov.au/help/copyright/copyright-and-re-use" target="_blank" rel="noopener">Re-use</a></td></tr>
+<tr class="avoid"><td><b>HathiTrust (Google-scanned volumes)</b><br><span class="tag r">Not for commercial use</span></td><td>Its own policy: Google-digitised volumes (Google watermark) must not be re-hosted, redistributed or used commercially. Volumes from other digitisers marked Public Domain are fine.</td><td>Only use volumes whose “Rights” says Public Domain and that have no Google watermark.</td><td><a href="https://babel.hathitrust.org/cgi/ls" target="_blank" rel="noopener">Search</a> · <a href="https://www.hathitrust.org/the-collection/search-access/access-use-policy/" target="_blank" rel="noopener">Access &amp; use policy</a></td></tr>
+<tr class="avoid"><td><b>Google Books</b><br><span class="tag r">Not for commercial use</span></td><td>Google’s usage guidelines ask for personal, non-commercial use of its public-domain scans and not to remove the watermark.</td><td>Avoid for books you will sell. Find the same book on a source above.</td><td><a href="https://books.google.com/" target="_blank" rel="noopener">Google Books</a></td></tr>
+<tr class="avoid"><td><b>Gallica (BnF, France)</b><br><span class="tag r">Paid licence for commercial use</span></td><td>Gallica’s terms: commercial reuse is paid and needs a licence. Free only for non-commercial reuse, with the source credit.</td><td>Avoid for books you will sell unless you buy the licence.</td><td><a href="https://gallica.bnf.fr/edit/und/conditions-dutilisation-des-contenus-de-gallica" target="_blank" rel="noopener">Gallica terms</a></td></tr>
+    </table></div>
+    <div class="small" style="margin-top:6px">Rights notes come from each site’s own reuse or rights page (checked 10 Dec 2026). This is general information, not legal advice. Rules can change, and the item’s own rights statement always wins.</div>
+  </details>
   <div id="fileInfo" class="small" style="margin-top:8px"></div>
 </section>
 
@@ -181,7 +213,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <label class="f" id="toneCustomWrap" style="display:none;max-width:110px;flex:0 0 110px">Custom <input type="color" id="toneCustom" value="#f3ead2" style="width:100%;height:38px;padding:0;border:1px solid #d6c9b4;border-radius:8px"></label>
     <label class="f">Clean-up strength
       <select id="cleanStrength"><option value="gentle">Gentle (keeps more paper texture)</option><option value="normal" selected>Normal</option><option value="strong">Strong (cleanest, flattest)</option></select></label>
-    <label class="f">Trim page edges extra: <span id="trimVal">1.0</span>%
+    <label class="f"><span>Trim page edges extra: <b id="trimVal">1.0</b>%</span>
       <input type="range" id="trim" min="0" max="6" step="0.5" value="1"></label>
   </div>
   <div class="row">
@@ -370,7 +402,7 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const mkCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 const getImg = (c) => c.getContext('2d', {willReadFrequently: true}).getImageData(0, 0, c.width, c.height);
 
-const STRENGTH = {gentle: 0.93, normal: 0.88, strong: 0.80};
+const STRENGTH = {gentle: 0.90, normal: 0.80, strong: 0.72};
 const PRESETS = {
   cream: [243, 234, 211],   // natural cream
   aged:  [232, 214, 170],   // aged, yellowed
@@ -578,8 +610,14 @@ function process(srcCanvas, outW, outH, optsIn) {
   const F = new Float32Array(N); // luminance of tone-mapped result, 0..1 (for trimming / deskew / specks)
   const inv = 1 / (hi - lo);
   for (let i = 0; i < N; i++) {
+    const l = 0.299 * V[i*3] + 0.587 * V[i*3+1] + 0.114 * V[i*3+2];
+    let fl = (l - lo) * inv; fl = fl < 0 ? 0 : fl > 1 ? 1 : fl;
     let s = 0;
-    for (let k = 0; k < 3; k++) { let f = (V[i*3+k] - lo) * inv; f = f < 0 ? 0 : f > 1 ? 1 : f; V[i*3+k] = f; s += f; }
+    for (let k = 0; k < 3; k++) {
+      let f = (V[i*3+k] - lo) * inv; f = f < 0 ? 0 : f > 1 ? 1 : f;
+      const w = 0.35 * (1 - fl); f = fl + (f - fl) * w;           // mostly luminance: ink and paper stay colour-neutral, plates keep a hint of colour
+      V[i*3+k] = f; s += f;
+    }
     F[i] = s / 3;
   }
   // outer dark lines left over (scanner edge, binding edge line, neighbour page sliver)
@@ -801,6 +839,10 @@ function normalizePdfLink(raw) {
   try { u = new URL(raw); } catch (e) { return {error: 'That does not look like a web link.'}; }
   if (u.protocol !== 'http:' && u.protocol !== 'https:') return {error: 'Only http(s) links work.'};
   const h = u.hostname.toLowerCase();
+  if ((h === 'archive.org' || h === 'www.archive.org') && !/\.pdf$/i.test(u.pathname)) {
+    const m = /^\/(?:details|stream|download|embed)\/([^\/?#]+)/.exec(u.pathname);
+    if (m) return {url: u.href, kind: 'Internet Archive', archiveId: decodeURIComponent(m[1])};
+  }
   if (h === 'drive.google.com' || h === 'docs.google.com' || h === 'drive.usercontent.google.com') {
     let id = null, m;
     if ((m = /\/file\/d\/([\w-]{10,})/.exec(u.pathname))) id = m[1];
@@ -832,7 +874,7 @@ function normalizePdfLink(raw) {
 window.__normalizePdfLink = normalizePdfLink;
 
 // proxy endpoints to try after a direct (browser) fetch fails: this page's own server, then the hosted copy
-const PROXY_HOSTS = ['__SAME_ORIGIN__', 'https://__LIVE_HOST__'];
+const PROXY_HOSTS = ['__SAME_ORIGIN__', 'https://mini-book-maker-yfb0.onrender.com'];
 function proxyBases() {
   const out = [];
   for (const p of PROXY_HOSTS) {
@@ -867,10 +909,25 @@ async function readWithProgress(resp, label) {
 }
 function isPdfBytes(u8) { const n = Math.min(u8.length, 1024); for (let i = 0; i + 4 <= n; i++) if (u8[i] === 0x25 && u8[i+1] === 0x50 && u8[i+2] === 0x44 && u8[i+3] === 0x46) return true; return false; }
 
+async function resolveArchiveOrgPdf(id) {
+  try {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch('https://archive.org/metadata/' + encodeURIComponent(id), {signal: ctl.signal}); clearTimeout(to);
+    const j = await r.json();
+    const pdfs = (j.files || []).filter(f => /\.pdf$/i.test(f.name) && /pdf/i.test(f.format || ''));
+    const pick = pdfs.find(f => /^text pdf$/i.test(f.format)) || pdfs.find(f => !/_text\.pdf$/i.test(f.name)) || pdfs[0];
+    if (pick) return 'https://archive.org/download/' + encodeURIComponent(id) + '/' + pick.name.split('/').map(encodeURIComponent).join('/');
+  } catch (e) { /* fall through to the usual name */ }
+  return `https://archive.org/download/${encodeURIComponent(id)}/${encodeURIComponent(id)}.pdf`;
+}
 async function loadFromLink() {
   const norm = normalizePdfLink($('urlIn').value);
   if (norm.error) { urlMsg(norm.error, 'err'); return; }
   const btn = $('urlGo'); btn.disabled = true;
+  if (norm.archiveId) {
+    urlMsg('Looking up the PDF on archive.org…'); urlProg(-1);
+    norm.url = await resolveArchiveOrgPdf(norm.archiveId);
+  }
   urlMsg(`Fetching your ${norm.kind === 'direct' ? 'PDF' : norm.kind + ' file'}…`); urlProg(-1);
   let bytes = null, lastErr = null, how = '';
   try {
